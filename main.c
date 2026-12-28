@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <string.h>
+#include <sys/utsname.h>
 
 char* get_username()
 {
@@ -77,12 +78,23 @@ void get_mem(int *mem_total, int *mem_used)
     fclose(file);
 }
 
+char*
+get_kernel()
+{
+    static struct utsname kernel;
+
+    uname(&kernel);
+
+    return kernel.release;
+}
+
 void
-print_fetch(char *username, char* hostname, char* os_name, int mem_used)
+print_fetch(char *username, char* hostname, char* os_name, int mem_used, char* kernel)
 {
 printf(" /\\_/\\   %s@%s\n", username, hostname);
-printf("( o.o )  os:  %s\n", os_name);
-printf(" > ^ <   ram: %d MiB\n", mem_used/1024);
+printf("( o.o )  os:     %s\n", os_name);
+printf(" > ^ <   ram:    %d MiB\n", mem_used/1024);
+printf("         kernel: %s\n", kernel);
 }
 
 int
@@ -93,13 +105,15 @@ main(void)
     char* os_name;
     int mem_total = 0;
     int mem_used = 0;
+    char* kernel;
 
     username  = get_username();
     hostname  = get_host();
     os_name   = get_os();
+    kernel    = get_kernel();
     
     get_mem(&mem_total, &mem_used);
 
-    print_fetch(username, hostname, os_name, mem_used);
+    print_fetch(username, hostname, os_name, mem_used, kernel);
     return 0;
 }
