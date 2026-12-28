@@ -102,11 +102,11 @@ get_kernel()
 void
 print_fetch(char *username, char* hostname, char* os_name, int mem_used, char* kernel, long uptime)
 {
-printf(" /\\_/\\   %s@%s\n", username, hostname);
-printf("( o.o )  os:     %s\n", os_name);
+printf("         %s@%s\n", username, hostname);
+printf(" /\\_/\\   os:     %s\n", os_name);
+printf("( o.o )  kernel: %s\n", kernel);
 printf(" > ^ <   up:     %ld sec\n", uptime);
 printf("         ram:    %d MiB\n", mem_used/1024);
-printf("         kernel: %s\n", kernel);
 }
 
 int
