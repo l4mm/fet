@@ -3,6 +3,8 @@
 #include <unistd.h>
 #include <string.h>
 #include <sys/utsname.h>
+#include <sys/sysinfo.h>
+#include <linux/kernel.h>
 
 char* get_username()
 {
@@ -48,6 +50,14 @@ char* get_os()
     return NULL;
 }
 
+long
+get_uptime()
+{
+    struct sysinfo sinfo;
+    sysinfo(&sinfo);
+    return sinfo.uptime;
+}
+
 void get_mem(int *mem_total, int *mem_used)
 {
     int mem_avail = 0;
@@ -88,12 +98,14 @@ get_kernel()
     return kernel.release;
 }
 
+
 void
-print_fetch(char *username, char* hostname, char* os_name, int mem_used, char* kernel)
+print_fetch(char *username, char* hostname, char* os_name, int mem_used, char* kernel, long uptime)
 {
 printf(" /\\_/\\   %s@%s\n", username, hostname);
 printf("( o.o )  os:     %s\n", os_name);
-printf(" > ^ <   ram:    %d MiB\n", mem_used/1024);
+printf(" > ^ <   up:     %ld sec\n", uptime);
+printf("         ram:    %d MiB\n", mem_used/1024);
 printf("         kernel: %s\n", kernel);
 }
 
@@ -106,14 +118,15 @@ main(void)
     int mem_total = 0;
     int mem_used = 0;
     char* kernel;
+    long uptime;
 
     username  = get_username();
     hostname  = get_host();
     os_name   = get_os();
     kernel    = get_kernel();
-    
+    uptime    = get_uptime();
     get_mem(&mem_total, &mem_used);
 
-    print_fetch(username, hostname, os_name, mem_used, kernel);
+    print_fetch(username, hostname, os_name, mem_used, kernel, uptime);
     return 0;
 }
